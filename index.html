@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <title>Neon Browser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="home"><span class="logo">N</span><span>NEON<span class="muted"> BROWSER</span></span></a>
+    <div class="top-actions"><button id="newTab" title="New tab">＋</button><button id="fullscreen" title="Fullscreen">⛶</button></div>
+  </header>
+  <main>
+    <section class="toolbar">
+      <button id="back" aria-label="Back">←</button>
+      <button id="forward" aria-label="Forward">→</button>
+      <button id="reload" aria-label="Reload">↻</button>
+      <form id="addressForm">
+        <span class="lock">⌁</span>
+        <input id="address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Search or enter a website address">
+        <button class="go" type="submit">GO</button>
+      </form>
+    </section>
+    <nav id="tabs" class="tabs" aria-label="Browser tabs"></nav>
+    <section id="welcome" class="welcome">
+      <div class="hero-mark">N</div>
+      <p class="eyebrow">YOUR WEB, YOUR WAY</p>
+      <h1>Welcome to <span>Neon Browser</span></h1>
+      <p class="sub">A lightweight browser window that runs inside your browser.</p>
+      <form id="welcomeForm" class="welcome-search">
+        <input id="welcomeAddress" placeholder="Enter a website URL" autocomplete="url">
+        <button type="submit">Browse <span>→</span></button>
+      </form>
+      <div class="quick">
+        <button data-url="https://example.com"><b>EX</b><span>Example</span></button>
+        <button data-url="https://www.wikipedia.org"><b>W</b><span>Wikipedia</span></button>
+        <button data-url="https://developer.mozilla.org"><b>MDN</b><span>Web Docs</span></button>
+      </div>
+      <p class="notice">Some websites prevent being displayed inside another website. If that happens, use “Open in new tab.” This app does not bypass school or network restrictions.</p>
+    </section>
+    <section id="browser" class="browser hidden">
+      <div class="frame-head">
+        <span id="pageLabel">New page</span>
+        <div><button id="openExternal">Open in new tab ↗</button><button id="copyUrl">Copy URL</button></div>
+      </div>
+      <iframe id="page" title="Website content" referrerpolicy="strict-origin-when-cross-origin"
+        sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+      <div id="blocked" class="blocked hidden">
+        <div class="blocked-icon">↗</div>
+        <h2>This site won't load in an embedded window</h2>
+        <p>The website may prohibit iframe embedding or require browser features that this window cannot provide.</p>
+        <button id="blockedOpen">Open website in a new tab ↗</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>NEON BROWSER</span><span>Use websites in accordance with their terms and your network rules.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
