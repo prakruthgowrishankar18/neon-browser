@@ -13,6 +13,7 @@
       return u.href;
     } catch { return ""; }
   };
+  const proxyUrl = url => "/api/proxy?url=" + encodeURIComponent(url);
   const current = () => state.tabs[state.active];
   function addTab(url = "") {
     state.tabs.push({ url, title: "New tab", history: [], index: -1 });
@@ -40,7 +41,7 @@
     $("address").value = tab?.url || "";
     if (!hasPage) return;
     $("pageLabel").textContent = tab.url;
-    $("page").src = tab.url;
+    $("page").src = proxyUrl(tab.url);
     $("blocked").classList.add("hidden");
     $("back").disabled = tab.index <= 0;
     $("forward").disabled = tab.index >= tab.history.length - 1;
@@ -58,7 +59,7 @@
   $("welcomeForm").addEventListener("submit", e => { e.preventDefault(); navigate($("welcomeAddress").value); });
   $("back").addEventListener("click", () => { const t=current(); if(t.index>0){t.index--;t.url=t.history[t.index];showCurrent();} });
   $("forward").addEventListener("click", () => { const t=current(); if(t.index<t.history.length-1){t.index++;t.url=t.history[t.index];showCurrent();} });
-  $("reload").addEventListener("click", () => { if(current()?.url) $("page").src = current().url; });
+  $("reload").addEventListener("click", () => { if(current()?.url) $("page").src = proxyUrl(current().url); });
   $("newTab").addEventListener("click", () => addTab());
   $("home").addEventListener("click", e => { e.preventDefault(); addTab(); });
   $("fullscreen").addEventListener("click", () => { const el=$("browser"); if(el.requestFullscreen) el.requestFullscreen(); });
